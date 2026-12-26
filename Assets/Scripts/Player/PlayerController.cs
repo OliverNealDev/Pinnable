@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -86,14 +85,13 @@ public class PlayerController : MonoBehaviour
                 TimeAlivePointRedeemer = 0;
             }
 
-            DistanceToCursor = Mathf.Abs(cam.ScreenToWorldPoint(Input.mousePosition).x - transform.position.x);
+            DistanceToCursor = Mathf.Abs(Aim.X - transform.position.x);
             if (DistanceToCursor < 0.5f) // Prevents player from slowing down too much when close to cursor
             {
                 DistanceToCursor = 0.5f;
             }
 
-            cam.ScreenToWorldPoint(Input.mousePosition);
-            if (cam.ScreenToWorldPoint(Input.mousePosition).x < transform.position.x - 0.1f)
+            if (Aim.X < transform.position.x - 0.1f)
             {
                 if (PlayerMovementDirection != "Left")
                 {
@@ -106,7 +104,7 @@ public class PlayerController : MonoBehaviour
                     PlayerAcc += Time.deltaTime;
                 }
             }
-            else if (cam.ScreenToWorldPoint(Input.mousePosition).x > transform.position.x + 0.1f)
+            else if (Aim.X > transform.position.x + 0.1f)
             {
                 if (PlayerMovementDirection == "Right")
                 {

@@ -28,7 +28,8 @@ public class DataPersister : MonoBehaviour
         MusicVolume = 1;
         SFXVolume = 1;
 
-        SceneManager.LoadScene("MainMenu", LoadSceneMode.Additive); // Loads main menu on start
+        Highscore = PlayerPrefs.GetInt("Highscore");
+        SceneManager.LoadScene("Playing"); // On the web the game opens on itself, with no menu
     }
     
     // Update is called once per frame

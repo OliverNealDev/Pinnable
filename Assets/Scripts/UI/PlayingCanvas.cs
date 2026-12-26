@@ -17,7 +17,7 @@ public class PlayingCanvas : MonoBehaviour
     {
         if (PlayerController.playercontroller.PlayerHealth < 1)
         {
-            GameOverMenu.SetActive(true);
+            Round.Over(); // The page shows the score
         }
     }
 }

@@ -2,7 +2,6 @@ using JetBrains.Annotations;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SocialPlatforms.Impl;
@@ -59,7 +58,7 @@ public class MarbleScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        MarbleVelocity = GetComponent<Rigidbody2D>().velocity;
+        MarbleVelocity = GetComponent<Rigidbody2D>().linearVelocity;
 
         MarbleX = transform.position.x;
         MarbleY = transform.position.y;
@@ -86,7 +85,7 @@ public class MarbleScript : MonoBehaviour
             GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
             GetComponent<Rigidbody2D>().simulated = true;
 
-            GetComponent<Rigidbody2D>().velocity = new Vector2((PlayerController.playercontroller.PlayerPosition.x / 1.5f), -5.5f);
+            GetComponent<Rigidbody2D>().linearVelocity = new Vector2((PlayerController.playercontroller.PlayerPosition.x / 1.5f), -5.5f);
 
             gameObject.GetComponent<AudioSource>().clip = CannonShotSFX;
             gameObject.GetComponent<AudioSource>().volume = 0.04f * DataPersister.script.SFXVolume;
@@ -203,7 +202,7 @@ public class MarbleScript : MonoBehaviour
     {
         if (collision.gameObject.name == "HullCollision")
         {
-            GetComponent<Rigidbody2D>().velocity *= 1.25f;
+            GetComponent<Rigidbody2D>().linearVelocity *= 1.25f;
         }
     }
 

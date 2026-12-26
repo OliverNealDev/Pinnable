@@ -1,5 +1,7 @@
 # Pinnable
 
+> This branch is the version that plays on [oliverneal.dev/pinnable.html](https://oliverneal.dev/pinnable.html), by mouse or by touch. The game as released on itch.io is on `main`.
+
 Catch the marbles, dodge the pins, and see how long you last.
 
 **[Play in your browser](https://olivernealdev.itch.io/pinnable)** · [Read more on my site](https://oliverneal.dev/pinnable.html)

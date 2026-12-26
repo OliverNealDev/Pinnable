@@ -73,7 +73,7 @@ public class PupilScript : MonoBehaviour
         {
             case "LookAtCursor":
 
-                PupilTargetVelocity = cam.ScreenToWorldPoint(Input.mousePosition) - transform.position;
+                PupilTargetVelocity = (Vector3)Aim.Point - transform.position;
 
                 if (PupilTargetVelocity.x < -0.5f)
                 {
@@ -93,7 +93,7 @@ public class PupilScript : MonoBehaviour
                     PupilTargetVelocity = new Vector2(PupilTargetVelocity.x, 0.5f); // Prevents pupil from straying too far DOWN
                 }
 
-                GetComponent<Rigidbody2D>().velocity = PupilTargetVelocity; // Teleports pupil to calculated location
+                GetComponent<Rigidbody2D>().linearVelocity = PupilTargetVelocity; // Teleports pupil to calculated location
 
                 break;
             case "Insane":
@@ -106,16 +106,16 @@ public class PupilScript : MonoBehaviour
                     switch (InsanityDirection)
                     {
                         case 1:
-                            GetComponent<Rigidbody2D>().velocity = new Vector2(-2, 0);
+                            GetComponent<Rigidbody2D>().linearVelocity = new Vector2(-2, 0);
                             break;
                         case 2:
-                            GetComponent<Rigidbody2D>().velocity = new Vector2(2, 0);
+                            GetComponent<Rigidbody2D>().linearVelocity = new Vector2(2, 0);
                             break;
                         case 3:
-                            GetComponent<Rigidbody2D>().velocity = new Vector2(0, -2);
+                            GetComponent<Rigidbody2D>().linearVelocity = new Vector2(0, -2);
                             break;
                         case 4:
-                            GetComponent<Rigidbody2D>().velocity = new Vector2(0, 2);
+                            GetComponent<Rigidbody2D>().linearVelocity = new Vector2(0, 2);
                             break;
                     }
                 }

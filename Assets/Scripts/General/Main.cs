@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
-using Unity.VisualScripting;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
@@ -53,8 +52,6 @@ public class Main : MonoBehaviour
         HomingPinIntroduced = false;
         RedIntroduced = false;
 
-        Time.timeScale = 1f;
-
         main = this;
 
         Stopwatch1 += 0.5f;
@@ -67,18 +64,6 @@ public class Main : MonoBehaviour
     {
         if (SceneManager.GetActiveScene() == SceneManager.GetSceneByName("Playing")) // Only runs during Game scene as this script persists across scenes
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
-            {
-                PlayerController.playercontroller.PlayerHealth = 0;
-            }
-
-            if (Input.GetKeyDown(KeyCode.P) && Input.GetKey(KeyCode.Mouse0)) // Obscure way to "cheat" and gain points, benefits the brief as it's a functioning prototype where
-                                                                             // other people in the company can try various timeframes of the game with ease. (each click is a minute worth of time and points)
-            {
-                Points += 300;
-                PlayerController.playercontroller.TimeAlive += 60;
-            }
-
             Stopwatch1 += Time.deltaTime;
             Stopwatch2 += Time.deltaTime;
 
