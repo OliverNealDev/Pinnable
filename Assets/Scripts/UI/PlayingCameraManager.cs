@@ -55,9 +55,9 @@ public class PlayingCameraManager : MonoBehaviour
         if (shape > Shape) cam.rect = new Rect((1 - Shape / shape) / 2, 0, Shape / shape, 1);
         else
         {
-            // Upright, the picture sits above the middle and the space under it is for the thumb.
+            // Upright, the picture and the score above it sit in the middle between them, with room under them for the thumb.
             float tall = shape / Shape;
-            cam.rect = new Rect(0, (1 - tall) * (shape < 1 ? .62f : .5f), 1, tall);
+            cam.rect = new Rect(0, (1 - tall) * (shape < 1 ? .53f : .5f), 1, tall);
         }
         cam.aspect = Shape;
         var p = cam.pixelRect; float u = Web.Px;
